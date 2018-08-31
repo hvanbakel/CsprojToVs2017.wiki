@@ -54,17 +54,9 @@ Entries are separated into generic changes and CLI/library specific ones (marked
 - **[LIB]** `ILegacyOnlyProjectTransformation` and `IModernOnlyProjectTransformation` interfaces
 
 ### Changed
-- `AssemblyReferenceTransformation` renamed to ``
-- `` renamed to ``
-- `` renamed to ``
-- `` renamed to ``
-- `` renamed to ``
-
-### Deprecated
-- Old `Project2015To2017.Console` CLI is inferior in the set of features and their quality
-
-### Removed
-- `<SolutionDir />` is not simplified away anymore due to issues it causes
-
-### Fixed
-- TFVC file writeability issue
+- `AssemblyReferenceTransformation` renamed to `AssemblyFilterPackageReferencesTransformation`
+- `RemovePackageAssemblyReferencesTransformation` renamed to `AssemblyFilterHintedPackageReferencesTransformation `
+- `DefaultAssemblyReferenceRemovalTransformation` renamed to `AssemblyFilterDefaultTransformation`
+- `RemovePackageImportsTransformation` renamed to `ImportsTargetsFilterPackageReferencesTransformation`
+- `PrimaryUnconditionalPropertyTransformation` renamed to `PrimaryProjectPropertiesUpdateTransformation`
+- `TargetFrameworkTransformation` renamed to `TargetFrameworkReplaceTransformation`
