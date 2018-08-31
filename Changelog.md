@@ -2,31 +2,34 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+Entries are separated into generic changes and CLI/library specific ones (marked as **[CLI]** and **[LIB]** respectively).
+
 ## [Unreleased]
 ### Added
-- New `dotnet migrate-2017` CLI (can be also used as high-level library)
-- `--verbosity` option in new CLI (`dotnet migrate-2017 -v diag <command>`)
-- Evaluation mode in new CLI (`dotnet migrate-2017 evaluate`)
-- `--force-transformations` option in new CLI
-- `ITransformationSet` interface and noop implementation
-- `BasicReadTransformationSet` that contains the bare minimum to operate
-- `ChainTransformationSet` that allows chaining multiple sets
-- `Vs15TransformationSet` that contains all implemented transformations
-- `TargetTransformationExecutionMoment` enum (`Normal`/`Early`/`Late`)
-- `ITransformationWithDependencies` and `ITransformationWithTargetMoment`
+- Ability to force transformation execution even on unsupported project
 - "`AppContainerExe`" `OutputType` support
-- `IEnumerable<Project> ProjectConverter.ProcessSolutionFile(Solution)`
-- `Project ProjectConverter.ProcessProjectFile(FileInfo, Solution, [ProjectReference])`
-- `IReadOnlyList<string> Solution.UnsupportedProjectPaths` property (filled by `SolutionReader`)
-- `IReadOnlyList<string> ConversionOptions.ForceDefaultTransforms` property
+- **[CLI]** New `dotnet migrate-2017` CLI (can be also used as high-level library)
+- **[CLI]** `--verbosity` option in new CLI (`dotnet migrate-2017 -v diag <command>`)
+- **[CLI]** Evaluation mode in new CLI (`dotnet migrate-2017 evaluate`)
+- **[CLI]** `--force-transformations` option in new CLI
+- **[LIB]** `ITransformationSet` interface and noop implementation
+- **[LIB]** `BasicReadTransformationSet` that contains the bare minimum to operate
+- **[LIB]** `ChainTransformationSet` that allows chaining multiple sets
+- **[LIB]** `Vs15TransformationSet` that contains all implemented transformations
+- **[LIB]** `TargetTransformationExecutionMoment` enum (`Normal`/`Early`/`Late`)
+- **[LIB]** `ITransformationWithDependencies` and `ITransformationWithTargetMoment`
+- **[LIB]** `IEnumerable<Project> ProjectConverter.ProcessSolutionFile(Solution)`
+- **[LIB]** `Project ProjectConverter.ProcessProjectFile(FileInfo, Solution, [ProjectReference])`
+- **[LIB]** `IReadOnlyList<string> Solution.UnsupportedProjectPaths` property (filled by `SolutionReader`)
+- **[LIB]** `IReadOnlyList<string> ConversionOptions.ForceDefaultTransforms` property
 
 ### Changed
-- Refactor `ProjectConverter.TransformationsToApply()` to do topological sort (ordering) on a transformation graph by stages
-- `--output-path` is now `--old-output-path` in new CLI
-- `--assembly-info` is now `--keep-assembly-info` in new CLI
-- Change internal method naming, some methods are public now
-- New CLI does **not** do recursive `*.csproj` conversion by default
-- New CLI allows glob patterns, like `**\*.sln` to process all solution files in all subdirectories
+- Transformations now are topologically sorted (ordered) by execution stages and inter-dependencies
+- **[CLI]** `--output-path` is now `--old-output-path` in new CLI
+- **[CLI]** `--assembly-info` is now `--keep-assembly-info` in new CLI
+- **[CLI]** New CLI does **not** do recursive `*.csproj` conversion by default
+- **[CLI]** New CLI allows glob patterns, like `**\*.sln` to process all solution files in all subdirectories
+- **[LIB]** Change internal method naming, some methods are public now
 
 ### Deprecated
 - Old `Project2015To2017.Console` CLI is inferior in the set of features and their quality
