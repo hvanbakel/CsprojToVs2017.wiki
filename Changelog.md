@@ -25,6 +25,7 @@ Entries are separated into generic changes and CLI/library specific ones (marked
 
 ### Changed
 - Transformations now are topologically sorted (ordered) by execution stages and inter-dependencies
+- Transformations are less noisy now by default
 - **[CLI]** `--output-path` is now `--old-output-path` in new CLI
 - **[CLI]** `--assembly-info` is now `--keep-assembly-info` in new CLI
 - **[CLI]** New CLI does **not** do recursive `*.csproj` conversion by default
