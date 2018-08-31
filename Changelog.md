@@ -7,7 +7,7 @@ Entries are separated into generic changes and CLI/library specific ones (marked
 ## [Unreleased]
 ### Added
 - Ability to force transformation execution even on unsupported project
-- "`AppContainerExe`" `OutputType` support
+- "`AppContainerExe`" `$(OutputType)` support
 - **[CLI]** New `dotnet migrate-2017` CLI (can be also used as high-level library)
 - **[CLI]** `--verbosity` option in new CLI (`dotnet migrate-2017 -v diag <command>`)
 - **[CLI]** Evaluation mode in new CLI (`dotnet migrate-2017 evaluate`)
@@ -15,11 +15,11 @@ Entries are separated into generic changes and CLI/library specific ones (marked
 - **[LIB]** `ITransformationSet` interface and noop implementation
 - **[LIB]** `BasicReadTransformationSet` that contains the bare minimum to operate
 - **[LIB]** `ChainTransformationSet` that allows chaining multiple sets
-- **[LIB]** `Vs15TransformationSet` that contains all implemented transformations
-- **[LIB]** `TargetTransformationExecutionMoment` enum (`Normal`/`Early`/`Late`)
-- **[LIB]** `ITransformationWithDependencies` and `ITransformationWithTargetMoment`
-- **[LIB]** `IEnumerable<Project> ProjectConverter.ProcessSolutionFile(Solution)`
-- **[LIB]** `Project ProjectConverter.ProcessProjectFile(FileInfo, Solution, [ProjectReference])`
+- **[LIB]** `Vs15TransformationSet` that contains all implemented migration transformations
+- **[LIB]** `ITransformationWithDependencies` and `ITransformationWithTargetMoment` interfaces (markers)
+- **[LIB]** `TargetTransformationExecutionMoment` enum (`Normal`/`Early`/`Late`), used by transformations implementing `ITransformationWithTargetMoment`
+- **[LIB]** `IEnumerable<Project> ProjectConverter.ProcessSolutionFile(Solution)` method
+- **[LIB]** `Project ProjectConverter.ProcessProjectFile(FileInfo, Solution, [ProjectReference])` method
 - **[LIB]** `IReadOnlyList<string> Solution.UnsupportedProjectPaths` property (filled by `SolutionReader`)
 - **[LIB]** `IReadOnlyList<string> ConversionOptions.ForceDefaultTransforms` property
 
