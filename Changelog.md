@@ -46,3 +46,25 @@ Entries are separated into generic changes and CLI/library specific ones (marked
 - Known CLI issues are all fixed in new CLI
 - NuGet name casing across the project
 - Flaky test due to existence of temporary file
+
+## [3.0] - 2018-08-31
+### Added
+- Simplify away default `<Version />`, `<FileVersion />` and `<AssemblyVersion />`.
+- Experimental support for F# (`.fsproj`) and VisualBasic.NET (`.vbproj`) project files
+- **[LIB]** `ILegacyOnlyProjectTransformation` and `IModernOnlyProjectTransformation` interfaces
+
+### Changed
+- `AssemblyReferenceTransformation` renamed to ``
+- `` renamed to ``
+- `` renamed to ``
+- `` renamed to ``
+- `` renamed to ``
+
+### Deprecated
+- Old `Project2015To2017.Console` CLI is inferior in the set of features and their quality
+
+### Removed
+- `<SolutionDir />` is not simplified away anymore due to issues it causes
+
+### Fixed
+- TFVC file writeability issue
