@@ -4,6 +4,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 Entries are separated into generic changes and CLI/library specific ones (marked as **[CLI]** and **[LIB]** respectively).
 
+## [Unreleased]
+### Added
+- Simplify away ProjectGuid when it matches solution value.
+
 ## [3.0.1] - 2018-09-07
 ### Added
 - Ability to force transformation execution even on unsupported project
@@ -35,7 +39,6 @@ Entries are separated into generic changes and CLI/library specific ones (marked
 
 ### Deprecated
 - Old `Project2015To2017.Console` CLI is inferior in the set of features and their quality
-- `ProjectConverter.Convert(string)` was an attempt to make almighty library entrypoint
 
 ### Removed
 - `<SolutionDir />` is not simplified away anymore due to issues it causes
