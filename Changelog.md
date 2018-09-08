@@ -4,7 +4,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 Entries are separated into generic changes and CLI/library specific ones (marked as **[CLI]** and **[LIB]** respectively).
 
-## [Unreleased]
+## [3.0.1] - 2018-09-07
 ### Added
 - Ability to force transformation execution even on unsupported project
 - "`AppContainerExe`" `$(OutputType)` support
@@ -31,6 +31,7 @@ Entries are separated into generic changes and CLI/library specific ones (marked
 - **[CLI]** New CLI does **not** do recursive `*.csproj` conversion by default
 - **[CLI]** New CLI allows glob patterns, like `**\*.sln` to process all solution files in all subdirectories
 - **[LIB]** Change internal method naming, some methods are public now
+- **[LIB]** Previously excluded files are now excluded by adding them as `<Compile Remove="file.cs" />`
 
 ### Deprecated
 - Old `Project2015To2017.Console` CLI is inferior in the set of features and their quality
