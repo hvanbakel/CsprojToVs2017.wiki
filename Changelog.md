@@ -8,6 +8,9 @@ Entries are separated into generic changes and CLI/library specific ones (marked
 ### Added
 - Simplify away ProjectGuid when it matches solution value.
 
+### Changed
+- Attempt at proper cross platform support by accounting for different directory separator characters.
+
 ## [3.0.1] - 2018-09-07
 ### Added
 - Ability to force transformation execution even on unsupported project
