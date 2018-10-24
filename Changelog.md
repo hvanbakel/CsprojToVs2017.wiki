@@ -13,6 +13,13 @@ Entries are separated into generic changes and CLI/library specific ones (marked
 - External dependencies updated to latest versions
 - **[LIB]** `ProjectConverter.Convert` is now an extension method, receiving additional optional `ILogger` parameter
 
+## [3.0.2] - 2018-10-23
+### Added
+- Force option -f to skip project type check per #206
+
+### Changed
+- Renamed force-transformation option to -ft so -f is available
+
 ## [3.0.2] - 2018-09-16
 ### Added
 - Simplify away ProjectGuid when it matches solution value
