@@ -20,6 +20,10 @@ Entries are separated into generic changes and CLI/library specific ones (marked
 ### Changed
 - Renamed force-transformation option to -ft so -f is available
 
+## [3.0.3] - 2018-10-24
+### Changed
+- Fix for #207
+
 ## [3.0.2] - 2018-09-16
 ### Added
 - Simplify away ProjectGuid when it matches solution value
